@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculator</title>
+
+  <!-- Bootstrap 5 CSS (CDN): used for the page container, grid and button base -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Our own styles (loaded after Bootstrap so they can override it) -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Bootstrap container + row + column keep the calculator centred and responsive -->
+  <main class="container min-vh-100 d-flex align-items-center">
+    <div class="row justify-content-center w-100 mx-0">
+      <div class="col-12 col-sm-10 col-md-8 col-lg-6">
+
+        <section class="calculator" aria-label="Calculator">
+
+          <!-- Display: top line shows the running expression, big line shows the number -->
+          <div class="screen" aria-live="polite">
+            <div id="expression" class="screen-expression"></div>
+            <div id="result" class="screen-result">0</div>
+          </div>
+
+          <!-- Keypad: laid out with CSS Grid (4 columns).
+               data-action / data-number / data-operator tell script.js what each key does -->
+          <div class="keypad">
+
+            <!-- Row 1 -->
+            <button type="button" class="btn key key-clear" data-action="clear" aria-label="All clear">AC</button>
+            <button type="button" class="btn key key-fn" data-action="delete" aria-label="Delete last digit">DEL</button>
+            <button type="button" class="btn key key-fn" data-action="square" aria-label="Square">x²</button>
+            <button type="button" class="btn key key-fn" data-operator="%" aria-label="Modulo">%</button>
+
+            <!-- Row 2 -->
+            <button type="button" class="btn key key-num" data-number="7">7</button>
+            <button type="button" class="btn key key-num" data-number="8">8</button>
+            <button type="button" class="btn key key-num" data-number="9">9</button>
+            <button type="button" class="btn key key-op" data-operator="/" aria-label="Divide">÷</button>
+
+            <!-- Row 3 -->
+            <button type="button" class="btn key key-num" data-number="4">4</button>
+            <button type="button" class="btn key key-num" data-number="5">5</button>
+            <button type="button" class="btn key key-num" data-number="6">6</button>
+            <button type="button" class="btn key key-op" data-operator="*" aria-label="Multiply">×</button>
+
+            <!-- Row 4 -->
+            <button type="button" class="btn key key-num" data-number="1">1</button>
+            <button type="button" class="btn key key-num" data-number="2">2</button>
+            <button type="button" class="btn key key-num" data-number="3">3</button>
+            <button type="button" class="btn key key-op" data-operator="-" aria-label="Subtract">−</button>
+
+            <!-- Row 5 -->
+            <button type="button" class="btn key key-num" data-number="0">0</button>
+            <button type="button" class="btn key key-num" data-action="decimal" aria-label="Decimal point">.</button>
+            <button type="button" class="btn key key-eq" data-action="equals" aria-label="Equals">=</button>
+            <button type="button" class="btn key key-op" data-operator="+" aria-label="Add">+</button>
+
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Our JavaScript (no external libraries) -->
+  <script src="script.js"></script>
+</body>
+</html>
